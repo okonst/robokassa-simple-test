@@ -60,22 +60,22 @@
 	<div class="container">
 		
 		<!-- ОБРАБОТКА ПЛАТЕЖА -->
-		<? if(isset($this->payment)){ ?>
+		<?php if($this->has('payment')){ ?>
 			
-			<h3>Тестовый платеж #<? echo $this->payment['inv_id'] ?></h3>
+			<h3>Тестовый платеж #<?php echo $this->payment['inv_id'] ?></h3>
 			<div class="bg-info text-info type">
-				Тип платежа: <? echo $this->payment['type'] ?>
-				<span class='pull-right'>создан: <? echo (new \DateTime($this->payment['created_at']))->format('d.m.Y H:i') ?></span>
+				Тип платежа: <?php echo $this->payment['type'] ?>
+				<span class='pull-right'>создан: <?php echo (new \DateTime($this->payment['created_at']))->format('d.m.Y H:i') ?></span>
 			</div>
 			
 			<!-- ПАРАМЕТРЫ ПЛАТЕЖА -->
 			<div class="col-md-12">
-				<? foreach($this->payment['payload'] as $key => $value){ ?>
+				<?php foreach($this->payment['payload'] as $key => $value){ ?>
 					<div class="row param">
-						<div class="col-md-2"><b><? echo "$key:" ?></b></div>
-						<div class="col-md-6 text-info"><? echo "$value"; ?></div>
+						<div class="col-md-2"><b><?php echo "$key:" ?></b></div>
+						<div class="col-md-6 text-info"><?php echo "$value"; ?></div>
 					</div>
-				<? } ?>
+				<?php } ?>
 			</div>
 			
 			<!-- ФОРМА УПРАВЛЕНИЯ -->
@@ -83,18 +83,18 @@
 				<div class="row form">
 					<div class="col-md-3">
 						<label>Статус платежа:</label>
-						<? echo $this->statusForm ?>
+						<?php echo $this->statusForm ?>
 					</div>
 					<div class="col-md-4">
 						<label>Редирект:</label>
-						<div>
-							<a href="<? echo $this->payment['success_url'] ?>" class="btn btn-success btn-sm" target="_blank">Редирект на success_url</a>
-							<a href="<? echo $this->payment['fail_url'] ?>" class="btn btn-danger btn-sm" target="_blank">Редирект на fail_url</a>
+						<div id="redirect">
+							<a href="<?php echo $this->payment['success_url'] ?>" class="btn btn-success btn-sm" target="_blank">Редирект на success_url</a>
+							<a href="<?php echo $this->payment['fail_url'] ?>" class="btn btn-danger btn-sm" target="_blank">Редирект на fail_url</a>
 						</div>
 					</div>
 					<div class="col-md-3">
 						<label>Подтверждение оплаты:</label>
-						<? echo $this->webhookForm ?>
+						<?php echo $this->webhookForm ?>
 					</div>
 				</div>
 			</div>
@@ -103,12 +103,12 @@
 				<a href="/" class="btn btn-default btn">Назад</a>
 			</div>
 			<hr/>
-		<? } ?>
+		<?php } ?>
 
 		<!-- ТАБЛИЦА С ПЛАТЕЖАМИ -->
 		<h3>Платежи</h3>
 		<div class="table-responsive">
-			<? echo $this->table; ?>
+			<?php echo $this->table; ?>
 		</div>
 
 

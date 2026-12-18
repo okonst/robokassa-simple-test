@@ -35,8 +35,8 @@ class WebService{
 			return (string) $response->asXML();
 		}
 		
-		// платеж не найден (result code = 3)
-		if(!$payment){
+		// платеж не найден или клиент не начал оплату (result code = 3)
+		if(!$payment || $payment['status'] == 0){
 			$response = simplexml_load_string($this->xmlError);
 			$response->Result->Code = 3;
 			$response->Result->Description = $this->result[3];
@@ -50,7 +50,7 @@ class WebService{
 		// State
 		$response->State->Code = $payment['status'];
 		$response->State->RequestDate = (string) (new \DateTime)->format(DATE_ATOM);
-		$response->State->StateDate = (string) (new \DateTime($payment['payload']['created_at']))->format(DATE_ATOM);
+		$response->State->StateDate = (string) (new \DateTime($payment['created_at']))->format(DATE_ATOM);
 		// Info
 		$response->Info->IncCurrLabel = 'RUR';
 		$response->Info->IncSum = $payment['payload']['OutSum'];

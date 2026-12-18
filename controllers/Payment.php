@@ -125,7 +125,7 @@ class Payment{
 	 */
 	public function verifySignature($params, $pass = 'validationPass'){
 		// основные параметры
-    	$str = vsprintf('%s:%01.2f:%u:%s:%s', [
+    	$str = vsprintf('%s:%s:%u:%s:%s', [
     		MERCHANT_LOGIN,
             $params['OutSum'],
             $params['InvId'],
